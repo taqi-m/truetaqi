@@ -1,0 +1,60 @@
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: var(--color-bg);
+  padding: var(--space-8);
+}
+
+.errorCode {
+  font-family: var(--font-primary);
+  font-weight: 700;
+  font-size: clamp(6rem, 15vw, 12rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.title {
+  font-family: var(--font-primary);
+  font-weight: 600;
+  font-size: 2rem;
+  color: var(--color-text-primary);
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-4);
+  letter-spacing: -0.02em;
+}
+
+.description {
+  font-family: var(--font-primary);
+  color: var(--color-text-body);
+  font-size: 1.125rem;
+  max-width: 400px;
+  margin: 0 auto var(--space-8) auto;
+  line-height: 1.6;
+}
+
+.homeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4) var(--space-8);
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+  font-family: var(--font-primary);
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 10px; /* From design spec */
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.homeButton:hover,
+.homeButton:focus-visible {
+  background-color: var(--color-accent-hover);
+  outline: none;
+}

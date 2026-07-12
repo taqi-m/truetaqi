@@ -1,0 +1,12 @@
+.page {
+  animation: fadeIn var(--duration-slow) var(--ease-standard) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
