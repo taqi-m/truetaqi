@@ -6,6 +6,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import EasterEgg from "../components/EasterEgg/EasterEgg";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://truetaqi.vercel.app"),
   title: "True Taqi | Native Android Developer",
   description:
     "Muhammad Taqi. Native Android Developer building fast apps with Kotlin and Jetpack Compose.",
@@ -33,7 +34,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body>
+      <body suppressHydrationWarning>
         <EasterEgg />
         {children}
         <Analytics />

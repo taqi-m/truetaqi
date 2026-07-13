@@ -86,6 +86,7 @@
 
 .mobileImage {
   display: none;
+  position: relative;
 }
 
 .card {
