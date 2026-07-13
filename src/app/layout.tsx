@@ -3,6 +3,8 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
+import EasterEgg from "../components/EasterEgg/EasterEgg";
+
 export const metadata: Metadata = {
   title: "True Taqi | Native Android Developer",
   description:
@@ -32,6 +34,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
+        <EasterEgg />
         {children}
         <Analytics />
         <SpeedInsights />
