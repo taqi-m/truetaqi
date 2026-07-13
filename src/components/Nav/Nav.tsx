@@ -54,6 +54,34 @@ export default function Nav() {
     return () => observer.disconnect();
   }, []);
 
+  const [tapCount, setTapCount] = useState(0);
+  const [lastTapTime, setLastTapTime] = useState(0);
+
+  const handleBrandTap = (e: React.MouseEvent) => {
+    e.preventDefault(); // Stop the <a> tag from reloading the page
+    window.scrollTo({ top: 0, behavior: "smooth" }); // Smooth scroll to top instead
+
+    const now = Date.now();
+    if (now - lastTapTime > 400) {
+      // If more than 400ms since last tap, reset the counter
+      setTapCount(1);
+    } else {
+      const newCount = tapCount + 1;
+      setTapCount(newCount);
+      if (newCount === 5) {
+        // 5 rapid taps triggers the Easter egg (like Android Developer Mode)
+        const a = document.createElement("a");
+        a.href = "/muhammad-taqi-resume.pdf";
+        a.download = "Muhammad_Taqi_Resume.pdf";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTapCount(0); // reset
+      }
+    }
+    setLastTapTime(now);
+  };
+
   return (
     <LazyMotion features={domAnimation} strict>
       <m.header
@@ -71,6 +99,7 @@ export default function Nav() {
             href="/"
             className={styles.brand}
             aria-label="True Taqi Home"
+            onClick={handleBrandTap}
           >
             True Taqi
           </NativeTap>
