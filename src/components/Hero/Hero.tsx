@@ -1,8 +1,12 @@
+"use client";
+
 import styles from "./Hero.module.css";
 import NativeTap from "../Motion/NativeTap";
 import { PORTFOLIO_DATA } from "../../data/portfolio";
 import React from "react";
 import CountUp from "../Motion/CountUp";
+import Image from "next/image";
+import { motion } from "framer-motion";
 
 export default function Hero() {
   return (
@@ -55,14 +59,26 @@ export default function Hero() {
 
         {/* Right Column: Phone Mockup */}
         <div className={styles.mockupColumn}>
-          <div className={styles.phoneFrame}>
-            <div className={styles.phoneScreen}>
-              <div className={styles.placeholderApp}>
-                <div className={styles.placeholderIcon} />
-                <span className={styles.placeholderText}>App UI Mockup</span>
-              </div>
-            </div>
-          </div>
+          <motion.div
+            className={styles.imageWrapper}
+            animate={{ translateY: ["-10px", "10px"] }}
+            transition={{
+              repeat: Infinity,
+              repeatType: "reverse",
+              duration: 3,
+              ease: "easeInOut",
+            }}
+          >
+            <Image
+              src="/hero-mockup.png"
+              alt="Native App UI Mockup"
+              width={800}
+              height={800}
+              priority
+              className={styles.mockupImage}
+              style={{ width: '100%', height: 'auto' }}
+            />
+          </motion.div>
         </div>
         
       </div>

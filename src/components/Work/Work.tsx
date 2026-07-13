@@ -85,24 +85,6 @@ export default function Work() {
                   className={`${styles.cardWrapper} ${activeProjectId === project.id ? styles.activeCard : styles.inactiveCard}`}
                   data-project-id={project.id}
                 >
-                  {/* Mobile Image (Hidden on Desktop) */}
-                  <div 
-                    className={styles.mobileImage}
-                    style={{ backgroundColor: project.imageColor }}
-                  >
-                    {project.image ? (
-                      <Image 
-                        src={project.image}
-                        alt={`${project.title} Mockup`}
-                        fill
-                        sizes="100vw"
-                        className={styles.projectImage}
-                      />
-                    ) : (
-                      <span className={styles.placeholderText}>{project.title} Mockup</span>
-                    )}
-                  </div>
-
                   <NativeCardLift 
                     className={styles.card} 
                     onClick={(e) => {
@@ -110,6 +92,24 @@ export default function Work() {
                       e.currentTarget.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     }}
                   >
+                    {/* Mobile Image (Hidden on Desktop) */}
+                    <div 
+                      className={styles.mobileImage}
+                      style={{ backgroundColor: project.imageColor }}
+                    >
+                      {project.image ? (
+                        <Image 
+                          src={project.image}
+                          alt={`${project.title} Mockup`}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 400px"
+                          className={styles.projectImage}
+                        />
+                      ) : (
+                        <span className={styles.placeholderText}>{project.title} Mockup</span>
+                      )}
+                    </div>
+
                     <div className={styles.platformTag}>{project.platform}</div>
                     <h3 className={styles.cardTitle}>{project.title}</h3>
                     <p className={styles.cardDescription}>{project.description}</p>
